@@ -44,7 +44,13 @@ align:
   nest_ratio_srtm_cop: 3        # 1 px SRTM (3") = 3x3 px Copernicus (1")
 
 anomaly:
-  threshold_m: [20, 30, 40, 50]  #kandidat ambang batas   
+  thresholds_m: [20, 30, 40, 50]          # 05a: selisih per piksel (tidak dipakai lagi untuk drop)
+  thresholds_lr_m: [10, 15, 20, 30]       # (a) kandidat ambang selisih di skala input
+  spike_m: {srtm: 30, copernicus: 20, demnas: 20}   # (b) kandidat ambang |piksel − median tetangga|
+  spike_window: {srtm: 3, copernicus: 3, demnas: 5} # ukuran jendela median (px)
+  min_cluster_m2: [0, 1000, 10000]        # (c) 0 = tanpa filter; 1000 m² ≈ 1 piksel Cop; 10000 m² = 1 ha
+  default_lr_m: 20                        # kombinasi yang dipetakan di gambar
+  default_min_cluster_m2: 1000
   bili_bili_seed: [119.590, -5.265]
 
 coreg:
