@@ -43,6 +43,10 @@ align:
   tol_px: 1.0e-3                # toleransi pembulatan tepi piksel (dari W1–W8)
   nest_ratio_srtm_cop: 3        # 1 px SRTM (3") = 3x3 px Copernicus (1")
 
+anomaly:
+  threshold_m: [20, 30, 40, 50]  #kandidat ambang batas   
+  bili_bili_seed: [119.590, -5.265]
+
 coreg:
   # Geser label koordinat DEMNAS (relabel transform, TANPA resampling), acuan = Copernicus.
   # Dasar: notebook 03 [03-12], offset DEMNAS ~+11 m timur, ~-10 m selatan di semua kuadran & kelas lereng.
