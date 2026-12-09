@@ -4,6 +4,8 @@ paths:
   raw: raw              # read-only, persis hasil unduhan
   interim: interim
   processed: processed
+  tools: tools
+  tmp_local: /content/tmp_msrdem
   patches: patches
   manifests: manifests
   reports: reports      # tabel/gambar diagnostik tiap notebook
@@ -18,6 +20,23 @@ raw_files:              # nama file tanpa ekstensi, per wilayah
     srtm: SRTM_train_90m
     copernicus: copernicus_train_30m
     demnas: DEMNAS_train_8m
+    wbm: copernicus_DEM_WBM
+
+wbm:
+  band: 2
+  classes: {darat: 0, laut: 1, danau_tambak: 2, sungai: 3}
+
+interim_files:
+  srtm_egm2008: srtm_egm2008_90m.tif
+
+datum:
+  tool: dem_geoid
+  asp_version: "3.7.0"
+  asp_url:
+    https://github.com/NeoGeographyToolkit/StereoPipeline/releases/download/3.7.0/StereoPipeline-3.7.0-2026-06-08-x86_64-Linux.tar.bz2
+  geoid_from: egm96
+  geoid_to: egm2008
+  nodata_sentinel: -32768.0
 
 products:
   srtm:       {nominal_res_m: 90, vertical_datum_raw: EGM96}
