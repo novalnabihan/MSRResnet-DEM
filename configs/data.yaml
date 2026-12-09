@@ -37,6 +37,11 @@ align:
   tol_px: 1.0e-3                # toleransi pembulatan tepi piksel (dari W1–W8)
   nest_ratio_srtm_cop: 3        # 1 px SRTM (3") = 3x3 px Copernicus (1")
 
+coreg:
+  # Geser label koordinat DEMNAS (relabel transform, TANPA resampling), acuan = Copernicus.
+  # Dasar: notebook 03 [03-12], offset DEMNAS ~+11 m timur, ~-10 m selatan di semua kuadran & kelas lereng.
+  demnas_shift_px: [-1, 1]     # [kolom, baris]: -1 = 1 px ke barat, +1 = 1 px ke utara
+
 datum:
   tool: dem_geoid
   asp_version: "3.7.0"
