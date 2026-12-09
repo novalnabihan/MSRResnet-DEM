@@ -28,6 +28,14 @@ wbm:
 
 interim_files:
   srtm_egm2008: srtm_egm2008_90m.tif
+  srtm_aligned: srtm_egm2008_90m_aligned.tif
+  copernicus_aligned: copernicus_egm2008_30m_aligned.tif
+  wbm_aligned: wbm_30m_aligned.tif
+  demnas_aligned: demnas_8m_aligned.tif
+
+align:
+  tol_px: 1.0e-3                # toleransi pembulatan tepi piksel (dari W1–W8)
+  nest_ratio_srtm_cop: 3        # 1 px SRTM (3") = 3x3 px Copernicus (1")
 
 datum:
   tool: dem_geoid
@@ -37,6 +45,7 @@ datum:
   geoid_from: egm96
   geoid_to: egm2008
   nodata_sentinel: -32768.0
+
 
 products:
   srtm:       {nominal_res_m: 90, vertical_datum_raw: EGM96}
