@@ -32,6 +32,12 @@ interim_files:
   copernicus_aligned: copernicus_egm2008_30m_aligned.tif
   wbm_aligned: wbm_30m_aligned.tif
   demnas_aligned: demnas_8m_aligned.tif
+  mask_srtm: mask_air_srtm_90m.tif
+  mask_demnas: mask_air_demnas_8m.tif
+
+masks:
+  srtm_rule: mode_3x3        #suara terbanyak dari 3x3 wbm; seri -> darat menang
+  demnas_rule: nearest       # kelas wbm di titik tengah piksel demnas
 
 align:
   tol_px: 1.0e-3                # toleransi pembulatan tepi piksel (dari W1–W8)
