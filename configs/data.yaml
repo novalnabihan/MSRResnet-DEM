@@ -1,0 +1,36 @@
+# Konfigurasi data terpusat. Semua notebook membaca file ini lewat msrresnet_dem.config.load_config()
+paths:
+  data_root: /content/drive/MyDrive/MSRResnet-skripsi/data   # bisa dioverride env MSRDEM_DATA_ROOT
+  raw: raw              # read-only, persis hasil unduhan
+  interim: interim
+  processed: processed
+  patches: patches
+  manifests: manifests
+  reports: reports      # tabel/gambar diagnostik tiap notebook
+
+regions:                # [SEPAKAT] WGS84, derajat
+  makassar: {folder: Makassar, role: train_val, lon: [119.3004, 119.9662], lat: [-5.4163, -4.9171]}
+  parepare: {folder: Parepare, role: test,      lon: [119.618, 119.694],   lat: [-4.053, -3.978]}
+  enrekang: {folder: Enrekang, role: test,      lon: [119.750, 119.858],   lat: [-3.654, -3.546]}
+
+raw_files:              # nama file tanpa ekstensi, per wilayah
+  makassar:
+    srtm: SRTM_train_90m
+    copernicus: copernicus_train_30m
+    demnas: DEMNAS_train_8m
+
+products:
+  srtm:       {nominal_res_m: 90, vertical_datum_raw: EGM96}
+  copernicus: {nominal_res_m: 30, vertical_datum_raw: EGM2008}
+  demnas:     {nominal_res_m: 8,  vertical_datum_raw: EGM2008}
+
+crs:
+  horizontal: EPSG:4326     # grid kerja tetap geografis; ukuran sel meter dari transform
+  metric_qa: EPSG:32750     # hanya untuk QA slope/curvature
+
+stages:                     # [SEPAKAT]
+  sr1: {input: srtm,       target: copernicus, scale_factor: 8, tile_size_hr: 128, tile_size_lr: 16}
+  sr2: {input: copernicus, target: demnas,     scale_factor: 4, tile_size_hr: 128, tile_size_lr: 32}
+
+sea_value_m: 0.0            # [SEPAKAT] laut = 0,0 m, tanpa sentinel negatif
+dtype_out: float32
