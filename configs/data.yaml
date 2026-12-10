@@ -59,6 +59,14 @@ anomaly:                                 # DIKUNCI 2026-12-10 (05d)
   hard_flags: [zone, below_min]          # 1 piksel saja -> patch dibuang
   check_points: {utara_a: [119.655, -4.970], utara_b: [119.668, -5.005], bawakaraeng: [119.930, -5.320]}
 
+processed_files:
+  sr1_hr: sr1_hr_copernicus_30m.tif
+  sr1_lr: sr1_lr_srtm_8arcsec.tif
+  sr2_hr: sr2_hr_demnas_8m.tif
+  sr2_lr: sr2_lr_copernicus_4x.tif
+  
+lr_resampling: nearest
+
 coreg:
   # Geser label koordinat DEMNAS (relabel transform, TANPA resampling), acuan = Copernicus.
   # Dasar: notebook 03 [03-12], offset DEMNAS ~+11 m timur, ~-10 m selatan di semua kuadran & kelas lereng.
