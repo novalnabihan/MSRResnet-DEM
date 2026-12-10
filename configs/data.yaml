@@ -74,6 +74,11 @@ split:
   target_val_frac: 0.15
   codes: {laut: 0, train: 1, val: 2, drop_anomali: 3, drop_batas: 4, drop_luar_sr1: 5}
 
+patching:
+  subdir: patches                       # processed/<Region>/patches/
+  stages: {sr1: sr1, sr2: sr2_real}     # nama file <stage>_<split>.npz (kontrak training)
+  sr2_mask_union_sr1: true              # eval_mask SR2 juga buang piksel berflag SR1 (SR2-real = SR2-cascade)
+
 lr_resampling: nearest
 
 coreg:
