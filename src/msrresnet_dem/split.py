@@ -26,12 +26,14 @@ def overlaps(b, box, eps=1e-9):
     return (b[..., 0] < box[1] - eps) & (b[..., 1] > box[0] + eps) & (b[..., 2] < box[3] - eps) & (b[..., 3] > box[2] + eps)
 
 
-def assign(bounds, sea_only, drop_anom, val_box, codes, valid_box=None):
-    """Kode per patch. Prioritas: laut > luar cakupan > anomali > memotong batas val > val/train."""
+def assign(bounds, sea_only, drop_anom, val_boxes, codes, valid_box=None):
+    """Kode per patch. val_boxes = daftar box. Prioritas: laut > luar cakupan > anomali > memotong batas val > val/train."""
     code = np.full(bounds.shape[:2], codes["train"], np.uint8)
-    v_in = inside(bounds, val_box)
+    v_in = np.zeros(bounds.shape[:2], bool); v_ov = np.zeros(bounds.shape[:2], bool)
+    for box in val_boxes:
+        v_in |= inside(bounds, box); v_ov |= overlaps(bounds, box)
     code[v_in] = codes["val"]
-    code[overlaps(bounds, val_box) & ~v_in] = codes["drop_batas"]
+    code[v_ov & ~v_in] = codes["drop_batas"]
     code[drop_anom] = codes["drop_anomali"]
     if valid_box is not None:
         code[~inside(bounds, valid_box)] = codes["drop_luar_sr1"]
