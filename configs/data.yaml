@@ -34,6 +34,8 @@ interim_files:
   demnas_aligned: demnas_8m_aligned.tif
   mask_srtm: mask_air_srtm_90m.tif
   mask_demnas: mask_air_demnas_8m.tif
+  anomaly_sr1: anomali_sr1_30m.tif      # flag anomali SR1, grid Copernicus
+  anomaly_sr2: anomali_sr2_8m.tif       # flag anomali SR2, grid DEMNAS
 
 masks:
   srtm_rule: mode_3x3        #suara terbanyak dari 3x3 wbm; seri -> darat menang
@@ -43,15 +45,19 @@ align:
   tol_px: 1.0e-3                # toleransi pembulatan tepi piksel (dari W1–W8)
   nest_ratio_srtm_cop: 3        # 1 px SRTM (3") = 3x3 px Copernicus (1")
 
-anomaly:
-  thresholds_m: [20, 30, 40, 50]          # 05a: selisih per piksel (tidak dipakai lagi untuk drop)
-  thresholds_lr_m: [10, 15, 20, 30]       # (a) kandidat ambang selisih di skala input
-  spike_m: {srtm: 30, copernicus: 20, demnas: 20}   # (b) kandidat ambang |piksel − median tetangga|
-  spike_window: {srtm: 3, copernicus: 3, demnas: 5} # ukuran jendela median (px)
-  min_cluster_m2: [0, 1000, 10000]        # (c) 0 = tanpa filter; 1000 m² ≈ 1 piksel Cop; 10000 m² = 1 ha
-  default_lr_m: 20                        # kombinasi yang dipetakan di gambar
-  default_min_cluster_m2: 1000
-  bili_bili_seed: [119.590, -5.265]
+anomaly:                                 # DIKUNCI 2026-12-10 (05d)
+  lr_diff_m: 30                          # (a) |rata-rata target di sel input − input| > ini
+  spike_m: {srtm: 50, copernicus: 20, demnas: 20}   # (b) |piksel − median tetangga| > ini
+  spike_window: {srtm: 3, copernicus: 3, demnas: 5}
+  min_cluster_m2: 10000                  # (c) gumpalan (a|b) < 1 ha diabaikan
+  patch_frac_max: 0.01                   # (c) patch dibuang bila fraksi flag lunak > 1%
+  min_elev_nonsea_m: -10                 # (e) nilai <  TARGET ini di luar laut
+  zones:                                 # (d)
+    bili_bili: {seed: [119.590, -5.265], wbm_class: danau_tambak, stages: [sr2]}
+  flags: {lr_diff: 1, spike: 2, zone: 4, below_min: 8}
+  soft_flags: [lr_diff, spike]           # ikut aturan fraksi
+  hard_flags: [zone, below_min]          # 1 piksel saja -> patch dibuang
+  check_points: {utara_a: [119.655, -4.970], utara_b: [119.668, -5.005], bawakaraeng: [119.930, -5.320]}
 
 coreg:
   # Geser label koordinat DEMNAS (relabel transform, TANPA resampling), acuan = Copernicus.
