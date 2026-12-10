@@ -68,8 +68,8 @@ processed_files:
 
 split:
   val_blocks_sr1:                       # persegi panjang patch SR1 (inklusif), dipilih visual 2026-12-10
-    - {rows: [5, 6], cols: [6, 10]}    # utara: perbukitan/karst
-    - {rows: [8, 9], cols: [13, 17]}    # timur: pegunungan
+    - {rows: [5, 6], cols: [7, 10]}    # utara: perbukitan/karst
+    - {rows: [8, 9], cols: [12, 17]}    # timur: pegunungan
     - {rows: [11, 13], cols: [1, 4]}    # barat daya: dataran pesisir
   target_val_frac: 0.15
   codes: {laut: 0, train: 1, val: 2, drop_anomali: 3, drop_batas: 4, drop_luar_sr1: 5}
