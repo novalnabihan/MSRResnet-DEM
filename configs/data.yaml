@@ -81,6 +81,12 @@ patching:
 
 lr_resampling: nearest
 
+normalization:
+  subdir: normalisasi                          # processed/<Region>/normalisasi/
+  range: 255.0                                 # [SEPAKAT] float 0–255, tanpa clipping
+  source: {tahap1: sr1, tahap2: sr2_real}      # SR2-cascade memakai tahap2
+  files: {tahap1: norm_tahap1.json, tahap2: norm_tahap2.json}
+
 coreg:
   # Geser label koordinat DEMNAS (relabel transform, TANPA resampling), acuan = Copernicus.
   # Dasar: notebook 03 [03-12], offset DEMNAS ~+11 m timur, ~-10 m selatan di semua kuadran & kelas lereng.
