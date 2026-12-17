@@ -1,0 +1,17 @@
+# Konfigurasi training. Dibaca lewat load_config("train.yaml").
+# Path data TIDAK ditulis di sini: semuanya diturunkan dari configs/data.yaml.
+region: makassar                 # wilayah latih/validasi [SEPAKAT]
+
+stages:                          # tiga model [SEPAKAT, pedoman 3.2]
+  sr1:         {data_stage: sr1, norm: tahap1, lr_source: copy}
+  sr2_real:    {data_stage: sr2, norm: tahap2, lr_source: copy}
+  sr2_cascade: {data_stage: sr2, norm: tahap2, lr_source: sr1_pred}   # input = prediksi SR1 (dibuat setelah SR1 dilatih)
+  # data_stage -> kunci stages/patching di data.yaml; norm -> kunci normalization.files
+  # lr_source copy = input LR diambil apa adanya dari .npz
+
+model:                           # [TERBUKA] kecuali disebut lain
+  nf: 64                         # channel
+  nb: 16                         # jumlah residual block
+  act: relu                      # Fig. 3b Jiang (repo AIM2019 memakai lrelu)
+  skip_mode: bilinear            # interpolasi global skip
+  d_nf: 64                       # channel awal discriminator

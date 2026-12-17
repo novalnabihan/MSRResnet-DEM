@@ -11,7 +11,8 @@ RASTER_SUFFIXES = {".tif", ".tiff"}
 def load_config(name: str = "data.yaml") -> dict:
     with open(REPO_ROOT / "configs" / name) as f:
         cfg = yaml.safe_load(f)
-    cfg["paths"]["data_root"] = os.environ.get("MSRDEM_DATA_ROOT", cfg["paths"]["data_root"])
+    if "paths" in cfg:   # hanya data.yaml yang punya paths; train.yaml tidak
+        cfg["paths"]["data_root"] = os.environ.get("MSRDEM_DATA_ROOT", cfg["paths"]["data_root"])
     return cfg
 
 
