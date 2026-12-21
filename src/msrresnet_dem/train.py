@@ -133,7 +133,7 @@ class Trainer:
         self.opt_g.load_state_dict(ck["opt_g"]); self.opt_d.load_state_dict(ck["opt_d"])
         self.best, self.history = ck["best"], ck["history"]
         self.start_epoch = ck["epoch"] + 1
-        torch.set_rng_state(ck["rng_torch"])
+        torch.set_rng_state(ck["rng_torch"].cpu())
         print(f"resume dari epoch {ck['epoch']} (best RMSE val {self.best:.3f} m)")
 
     # ------------------------------------------------------------------ satu langkah
