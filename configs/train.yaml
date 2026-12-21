@@ -26,3 +26,15 @@ loss:                            # bobot [TERBUKA]; satuan tiap komponen [SEPAKA
   slope_eps: 1.0e-8              # di dalam akar slope (gradien aman di laut datar)
   curv_eps: 1.0e-4               # penyebut kurvatur, setara slope ~0,57 deg
   curv_scale: 1.0                # [TERBUKA, tunggu dospem] 1 = loss kurvatur praktis nonaktif
+
+
+train:                           # [TERBUKA] kecuali disebut lain
+  batch_size: 16
+  epochs: 200
+  pretrain_epochs: 0             # warm-up G dengan L_elev saja (praktik SRGAN/ESRGAN); 0 = langsung GAN
+  lr_g: 1.0e-4
+  lr_d: 1.0e-4
+  betas: [0.9, 0.999]            # Adam
+  seed: 42                       # single run [SEPAKAT]
+  num_workers: 2
+  device: cuda                   # otomatis jatuh ke cpu bila GPU tidak ada

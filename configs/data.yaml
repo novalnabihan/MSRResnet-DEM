@@ -9,6 +9,7 @@ paths:
   patches: patches
   manifests: manifests
   reports: reports      # tabel/gambar diagnostik tiap notebook
+  runs: runs            # checkpoint & log training: <data_root>/runs/<stage>/<run_name>/
 
 regions:                # [SEPAKAT] WGS84, derajat
   makassar: {folder: Makassar, role: train_val, lon: [119.3004, 119.9662], lat: [-5.4163, -4.9171]}
