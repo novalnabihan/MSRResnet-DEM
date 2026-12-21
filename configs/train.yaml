@@ -15,3 +15,14 @@ model:                           # [TERBUKA] kecuali disebut lain
   act: relu                      # Fig. 3b Jiang (repo AIM2019 memakai lrelu)
   skip_mode: bilinear            # interpolasi global skip
   d_nf: 64                       # channel awal discriminator
+
+loss:                            # bobot [TERBUKA]; satuan tiap komponen [SEPAKAT 3 Des]
+  alpha_gan: 1.0e-3              # GAN vanilla (SRGAN memakai 1e-3)
+  beta_elev: 1.0                 # MSE elevasi, m^2
+  gamma_slope: 0.7               # MSE slope, deg^2 (angka paper, belum dikalibrasi)
+  theta_curv: 0.4                # MSE C_total, 1/m^2 (angka paper, belum dikalibrasi)
+  delta_perc: 1.0                # MSE fitur VGG19
+  vgg_layer: 34                  # conv5_4 sebelum aktivasi (ESRGAN)
+  slope_eps: 1.0e-8              # di dalam akar slope (gradien aman di laut datar)
+  curv_eps: 1.0e-4               # penyebut kurvatur, setara slope ~0,57 deg
+  curv_scale: 1.0                # [TERBUKA, tunggu dospem] 1 = loss kurvatur praktis nonaktif
